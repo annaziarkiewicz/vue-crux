@@ -1,6 +1,6 @@
 # Vue.js Crux
 
-## Screenshot
+## Screenshots
 
 ![Vue.js Crux welcome screen](https://raw.githubusercontent.com/annaziarkiewicz/vue-crux/refs/heads/main/screenshot-1.png)
 ![Vue.js Crux game screenshot](https://raw.githubusercontent.com/annaziarkiewicz/vue-crux/refs/heads/main/screenshot-2.png)
