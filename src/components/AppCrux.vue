@@ -8,7 +8,7 @@
 
 		<GameNextTile
 			v-if="gameState.screen === 'game'"
-			:activeIndex="gameBoardRef?.activeIndex || 0"
+			:active-index="gameBoardRef?.activeIndex || 0"
 			:tiles="gameBoardRef?.nextTiles || []"
 			@rotate="onRotateTile"
 			@select="onSelectTile"
@@ -17,7 +17,7 @@
 		<GameBoard
 			ref="gameBoardRef"
 			:key="gameBoardKey"
-			:colorCount="colorCount"
+			:color-count="colorCount"
 			:paused="isGamePaused"
 			:round="round"
 			@lost="onGameLost"
