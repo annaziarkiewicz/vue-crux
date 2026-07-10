@@ -87,25 +87,9 @@ defineExpose({
 	grid-template-rows: repeat(7, 82px);
 	overflow: hidden;
 	background:
-		repeating-linear-gradient(
-			to right,
-			transparent 0,
-			transparent 28px,
-			$color-milk-200 28px,
-			$color-milk-200 54px,
-			transparent 54px,
-			transparent 82px
-		),
-		repeating-linear-gradient(
-			to bottom,
-			transparent 0,
-			transparent 28px,
-			$color-milk-200 28px,
-			$color-milk-200 54px,
-			transparent 54px,
-			transparent 82px
-		),
-		$color-milk-100;
+        repeating-linear-gradient(to right, transparent 0, transparent 28px, $color-milk-200 28px, $color-milk-200 54px, transparent 54px, transparent 82px),
+        repeating-linear-gradient(to bottom, transparent 0, transparent 28px, $color-milk-200 28px, $color-milk-200 54px, transparent 54px, transparent 82px),
+        #EFEFEB;
 
 	&__tile {
 		width: 82px;
