@@ -1,4 +1,4 @@
-import { ref, type Ref } from 'vue'
+import { computed, ref, type Ref } from 'vue'
 
 import { useCruxCollision } from '@/composables/useCruxCollision'
 import { useCruxMap } from '@/composables/useCruxMap'
@@ -9,7 +9,6 @@ import type { PlacedTile, Tile } from '@/types/crux'
 type GameResult = 'lost' | 'won' | null
 
 export const useCruxGame = (
-	colorCount: Ref<number>,
 	paused: Ref<boolean>,
 	round: Ref<number>
 ) => {
@@ -37,6 +36,13 @@ export const useCruxGame = (
 	const nextTiles = ref<Tile[]>([])
 	const score = ref(0)
 	const winner = ref<GameResult>(null)
+
+	const colorCount = computed(() => {
+		if (round.value <= 1) return 3
+		if (round.value === 2) return 4
+
+		return 5
+	})
 
 	const scoreValues: Record<number, number> = {
 		1: 1,

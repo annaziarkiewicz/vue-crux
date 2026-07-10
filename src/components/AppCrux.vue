@@ -17,7 +17,6 @@
 		<GameBoard
 			ref="gameBoardRef"
 			:key="gameBoardKey"
-			:color-count="colorCount"
 			:paused="isGamePaused"
 			:round="round"
 			@lost="onGameLost"
@@ -64,7 +63,7 @@
 				<div class="az-illustration az-illustration--mint" />
 				<div class="az-illustration az-illustration--rose" />
 				<div class="az-illustration az-illustration--navy" />
-            </template>
+			</template>
 
 			<GameScreenHighScores
 				v-if="gameState.screen === 'highScores'"
@@ -121,13 +120,6 @@ const time = ref(0)
 let timer: ReturnType<typeof setInterval> | null = null
 
 const { addScore, isHighScore } = useCruxScores()
-
-const colorCount = computed(() => {
-	if (round.value <= 1) return 3
-	if (round.value === 2) return 4
-
-	return 5
-})
 
 const isGamePaused = computed(() => {
 	return (

@@ -28,7 +28,6 @@ import GameTile from '@/components/GameTile.vue'
 import { useCruxGame } from '@/composables/useCruxGame'
 
 const props = defineProps<{
-	colorCount: number
 	paused: boolean
 	round: number
 }>()
@@ -40,7 +39,6 @@ const emit = defineEmits<{
 }>()
 
 const game = useCruxGame(
-	toRef(props, 'colorCount'),
 	toRef(props, 'paused'),
 	toRef(props, 'round')
 )
