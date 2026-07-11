@@ -1,70 +1,67 @@
 type ScoreItem = {
-	date: number
-	name: string
-	score: number
+    date: number
+    name: string
+    score: number
 }
 
 export const useCruxScores = () => {
-	const storageKey = 'vue-crux'
-	const maxItems = 8
+    const storageKey = 'vue-crux'
+    const maxItems = 8
 
-	const sortScores = (list: ScoreItem[]): ScoreItem[] =>
-		[...list].sort((a, b) => {
-			if (b.score !== a.score) return b.score - a.score
+    const sortScores = (scores: ScoreItem[]): ScoreItem[] => {
+        return [...scores].sort((firstScore, secondScore) => {
+            if (secondScore.score !== firstScore.score) {
+                return secondScore.score - firstScore.score
+            }
 
-			return a.date - b.date
-		})
+            return firstScore.date - secondScore.date
+        })
+    }
 
-	const getScores = (): ScoreItem[] => {
-		try {
-			const raw = localStorage.getItem(storageKey)
-			const data: ScoreItem[] = raw ? JSON.parse(raw) : []
+    const getScores = (): ScoreItem[] => {
+        try {
+            const rawScores = localStorage.getItem(storageKey)
+            const scores: ScoreItem[] = rawScores
+                ? JSON.parse(rawScores)
+                : []
 
-			return sortScores(data)
-		} catch {
-			return []
-		}
-	}
+            return sortScores(scores)
+        } catch {
+            return []
+        }
+    }
 
-	const saveScores = (list: ScoreItem[]): void => {
-		localStorage.setItem(storageKey, JSON.stringify(list))
-	}
+    const saveScores = (scores: ScoreItem[]): void => {
+        localStorage.setItem(storageKey, JSON.stringify(scores))
+    }
 
-	const isHighScore = (score: number): boolean => {
-		const list = getScores()
+    const isHighScore = (score: number): boolean => {
+        const scores = getScores()
+        const lastScore = scores[scores.length - 1]
 
-		if (list.length < maxItems) return true
+        if (scores.length < maxItems) return true
+        if (!lastScore) return true
 
-		const last = list[list.length - 1]
+        return score > lastScore.score
+    }
 
-		if (!last) return true
+    const addScore = (scoreItem: Pick<ScoreItem, 'name' | 'score'>): void => {
+        const scores = getScores()
+        const nextScores = sortScores([
+            ...scores,
+            {
+                ...scoreItem,
+                date: Date.now()
+            }
+        ]).slice(0, maxItems)
 
-		return score > last.score
-	}
+        saveScores(nextScores)
+    }
 
-	const addScore = (item: {
-		name: string
-		score: number
-	}): void => {
-		const list = getScores()
-
-		const next: ScoreItem[] = [
-			...list,
-			{
-				...item,
-				date: Date.now()
-			}
-		]
-
-		const sorted = sortScores(next).slice(0, maxItems)
-
-		saveScores(sorted)
-	}
-
-	return {
-		addScore,
-		getScores,
-		isHighScore,
-		maxItems
-	}
+    return {
+        addScore,
+        getScores,
+        isHighScore,
+        maxItems
+    }
 }
